@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>물리 장인 | 물리 학습 플랫폼 (Groq AI)</title>
+<style>
+:root{color-scheme:light;--bg:#eef2f8;--card:#fff;--ink:#14213d;--muted:#5d6b85;--line:#d9e0ee;--purple:#2446d8;--mark:#ffdf4d}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;color:var(--ink);font-family:"Pretendard",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.6;word-break:keep-all;
+  background:var(--bg) linear-gradient(#dbe3f1 1px,transparent 1px) 0 0/24px 24px;background-image:linear-gradient(#dde5f2 1px,transparent 1px),linear-gradient(90deg,#dde5f2 1px,transparent 1px)}
+.wrap{max-width:760px;margin:auto;padding:0 16px}
+header{padding:calc(28px + env(safe-area-inset-top)) 0 18px}
+.brand{display:inline-block;background:var(--ink);color:#fff;font-size:12px;font-weight:800;letter-spacing:.08em;border-radius:6px;padding:4px 10px}
+h1{font-size:clamp(28px,7vw,42px);line-height:1.25;margin:14px 0 6px;letter-spacing:-.03em}
+h1 mark{background:linear-gradient(transparent 58%,var(--mark) 58%);color:inherit}
+.subtitle{margin:0;color:var(--muted);font-size:15px}
+main{margin-bottom:48px}
+.api-box{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff;border:1.5px solid var(--ink);border-radius:14px;padding:10px 12px;margin-bottom:14px;font-size:13px}
+.api-box input{flex:1 1 200px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;font-size:14px}
+.api-box button{padding:8px 12px;font-size:13px}
+.api-box .hint{width:100%;font-size:12px;color:var(--muted);margin:0}
+.nav-tabs{display:flex;gap:4px;background:var(--ink);padding:6px;border-radius:16px;margin-bottom:16px}
+.nav-tab{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;border:0;background:transparent;color:#aeb9d4;padding:10px 4px;border-radius:11px;font:700 14px inherit;font-family:inherit;cursor:pointer}
+.nav-tab i{font-style:normal}
+.nav-tab.active{background:var(--mark);color:var(--ink)}
+.tab-content{display:none;background:var(--card);border:2px solid var(--ink);border-radius:20px;padding:20px;box-shadow:6px 6px 0 #14213d1f}
+.tab-content.active{display:block}
+.tab-content h3{line-height:1.45}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+select,option,input,textarea{font:16px inherit;font-family:inherit;color:var(--ink)!important;-webkit-text-fill-color:var(--ink);background-color:#fff}
+select,input[type=text],textarea{border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;max-width:100%}
+textarea{width:100%;resize:vertical;line-height:1.55}
+::placeholder{color:var(--muted);-webkit-text-fill-color:var(--muted)}
+:focus-visible{outline:3px solid var(--purple);outline-offset:2px}
+input[type=text]{flex:1 1 220px}
+input[type=range]{accent-color:var(--purple);background:transparent;flex:1;min-width:100px}
+.param-group{display:flex;flex:1 1 280px;align-items:center;gap:8px;font-size:13px;font-weight:700}
+.param-group span{color:var(--purple);min-width:28px}
+button,.btn{border:0;border-radius:12px;background:var(--purple);color:#fff;padding:12px 18px;font-weight:800;font-size:14px;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button.secondary{background:#e6ebf5;color:var(--ink)}
+button:disabled{cursor:default;opacity:.55}
+#btnGenerateAI{flex:1}
+.chip-group{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+button.chip{background:#fff;color:var(--ink);border:1.5px solid var(--line);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:600}
+.field{display:block;font-size:18px;font-weight:800;margin-bottom:10px}
+canvas{width:100%;display:block;border:1.5px solid var(--line);border-radius:14px;background:#fff linear-gradient(#edf1f9 1px,transparent 1px);background-image:linear-gradient(#edf1f9 1px,transparent 1px),linear-gradient(90deg,#edf1f9 1px,transparent 1px);background-size:20px 20px}
+.info-bar{font:12px ui-monospace,monospace;background:var(--ink);color:#fff;border-radius:10px;padding:9px 12px;margin:8px 0 10px}
+.card{border:1.5px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+.card h3{font-size:16px;margin:0 0 12px}
+.tag{display:inline-block;background:var(--mark);border-radius:6px;padding:2px 9px;font-size:12px;font-weight:800;margin-bottom:10px}
+.quiz-option{display:flex;justify-content:flex-start;width:100%;text-align:left;margin:8px 0;background:#fff;color:var(--ink);border:1.5px solid var(--line);font-weight:600}
+.quiz-option.correct{background:#d9f7e3;border-color:#2b9d5a}
+.quiz-option.wrong{background:#ffe1e1;border-color:#d64545}
+.explanation,.pitfall{display:none;border-radius:12px;padding:13px 15px;margin-top:10px;font-size:14px;white-space:normal}
+.explanation{background:#edf2ff}.pitfall{background:#fff6cc}
+.empty-state{text-align:center;color:var(--muted);font-size:14px;padding:28px 12px}
+#photoPreview{max-width:100%;max-height:260px;border-radius:8px;display:none;margin:0 auto 8px}
+@media (max-width:560px){.nav-tab{flex-direction:column;gap:0;font-size:12px;padding:7px 2px}.tab-content{padding:16px}}
+.figure{display:block;width:100%;max-width:440px;margin:0 auto 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff}
+.sec{margin-top:12px}.sec b{display:block;margin-bottom:4px}.sec ul,.sec ol{margin:0;padding-left:20px}.sec li{margin-bottom:5px}
+.chat{height:52vh;min-height:280px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:12px;border:1.5px solid var(--line);border-radius:14px;margin-bottom:10px;background:#f7f9fd}
+.msg{max-width:88%;padding:10px 13px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
+.msg.ai{align-self:flex-start;background:#fff;border:1.5px solid var(--line)}
+.msg.me{align-self:flex-end;background:var(--purple);color:#fff}
+#chatInput{flex:1 1 100%}
+#btnSend{flex:1}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.3;margin:2px 3px;white-space:nowrap}
+.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 4px}.frac>span:last-child{padding:0 4px}
+var{font-family:"Times New Roman","Noto Serif",serif;font-style:italic;font-size:1.12em}
+sub,sup{font-size:.72em;line-height:0}sub{vertical-align:-.28em}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">PHYSICS MASTER · 물리 장인 (GROQ AI)</div>
+    <h1>궁금한 물리,<br><mark>적으면 문제가 됩니다</mark></h1>
+    <p class="subtitle">Groq AI 문제 풀이, 운동 실험, 영상 검색</p>
+  </div>
+</header>
+<main class="wrap">
+  <!-- GitHub 안전 배포용 API 키 입력란 (브라우저 localStorage에만 저장) -->
+  <div class="api-box">
+    <strong>🔑 Groq API 키:</strong>
+    <input type="password" id="groqApiKey" placeholder="gsk_... (GitHub에 노출되지 않도록 여기에 입력)" autocomplete="off">
+    <button type="button" id="btnSaveKey">저장</button>
+    <p class="hint" id="apiKeyStatus">키는 이 브라우저(localStorage)에만 저장되며 GitHub 저장소에는 포함되지 않습니다.</p>
+  </div>
+
+  <section class="panel">
+    <div class="nav-tabs" role="tablist">
+      <button type="button" class="nav-tab active" data-tab="problem" aria-label="문제 풀기"><i>📝</i>문제</button>
+      <button type="button" class="nav-tab" data-tab="video" aria-label="영상 검색"><i>🔍</i>영상</button>
+      <button type="button" class="nav-tab" data-tab="photo" aria-label="사진 분석"><i>📷</i>사진</button>
+      <button type="button" class="nav-tab" data-tab="tutor" aria-label="AI 선생님"><i>🧑‍🏫</i>선생님</button>
+      <button type="button" class="nav-tab" data-tab="simulation" aria-label="시뮬레이션"><i>🧪</i>실험</button>
+    </div>
+
+    <!-- 1. 영상 검색 탭 -->
+    <div id="tab-video" class="tab-content">
+      <label class="field" for="videoQuery">어떤 영상을 찾나요?</label>
+      <div class="controls"><input type="text" id="videoQuery" maxlength="200" placeholder="예: 패러데이 법칙에서 유도 전류 방향 정하기"></div>
+      <div class="controls">
+        <select id="videoCategory" aria-label="영상 유형">
+          <option value="">유형 전체</option><option value="개념 강의">개념 설명</option><option value="기출 문제 풀이">문제 풀이 (기출)</option><option value="실험">실험 영상</option><option value="애니메이션">애니메이션 설명</option>
+        </select>
+        <select id="videoLevel" aria-label="수준">
+          <option value="">수준 전체</option><option value="중학 과학">중학생</option><option value="고등 물리학">고등학생</option><option value="수능">수능 대비</option><option value="대학 일반물리">대학 일반물리</option>
+        </select>
+      </div>
+      <div class="controls">
+        <button type="button" id="btnVideoSearch" style="flex:1">YouTube 검색 링크</button>
+        <button type="button" id="btnVideoAI" style="flex:1">✨ Groq이 골라주기</button>
+        <button type="button" class="secondary" id="btnVideoStop" hidden>■ 중지</button>
+      </div>
+      <div id="videoOutput" class="empty-state">검색 링크는 바로 만들어지고, 'Groq이 골라주기'는 추천 키워드와 시청 순서를 정리해 줍니다.</div>
+    </div>
+
+    <!-- 2. AI 문제 생성 탭 -->
+    <div id="tab-problem" class="tab-content active">
+      <label class="field" for="quizRequest">어떤 문제를 풀고 싶나요?</label>
+      <div class="controls"><textarea id="quizRequest" rows="3" maxlength="500" placeholder="예: 빗면에서 마찰이 있는 에너지 보존 문제, 수능 4점 수준으로 2개"></textarea></div>
+      <div class="chip-group">
+        <button type="button" class="chip">등가속도 운동 기초 2문제</button>
+        <button type="button" class="chip">전자기 유도 어려운 문제</button>
+        <button type="button" class="chip">파동 간섭 개념 확인</button>
+      </div>
+      <div class="controls">
+        <button type="button" id="btnGenerateAI">✨ Groq 문제 만들기</button>
+        <button type="button" class="secondary" id="btnStopAI" hidden>■ 중지</button>
+      </div>
+      <div id="aiProblemOutput" class="empty-state">원하는 내용을 적고 'Groq 문제 만들기'를 누르세요.</div>
+    </div>
+
+    <!-- 3. 사진 분석 탭 -->
+    <div id="tab-photo" class="tab-content">
+      <h3>📷 사진 문제 & 그래프 상세 Groq AI 분석</h3>
+      <label style="display:block;border:2px dashed #cbd5e1;border-radius:12px;padding:24px;text-align:center;background:#fafafa;cursor:pointer;margin-bottom:16px">
+        <input type="file" id="photoFile" accept="image/*" hidden>
+        <img id="photoPreview" alt="선택한 사진 미리보기">
+        <p style="margin:0;font-weight:700;color:var(--purple)">📷 눌러서 사진 찍기 또는 앨범에서 선택</p>
+      </label>
+
+      <div class="controls" style="flex-direction:column; align-items:stretch; gap:10px;">
+        <select id="photoUnit">
+          <option value="auto">자동 단원 감지</option>
+          <option value="mech">뉴턴 역학 / 운동량</option>
+          <option value="thermo">열역학 / 기체 상태</option>
+          <option value="em">전자기학 / 회로 / 자기장</option>
+          <option value="wave">파동 / 굴절 / 간섭</option>
+        </select>
+        <textarea id="photoTextInput" rows="3" placeholder="사진 속 텍스트나 핵심 질문을 추가로 적어주세요 (예: '빗면에서 수직항력이 적용되는 부분과 충돌 후 속도를 구하는 법이 궁금합니다.')"></textarea>
+        <div class="controls" style="margin:0">
+          <button type="button" id="btnAnalyzePhoto" style="flex:1">🔍 사진 및 문제 상세 분석하기</button>
+          <button type="button" class="secondary" id="btnPhotoStop" hidden>■ 중지</button>
+        </div>
+      </div>
+
+      <div id="photoAnalysisOutput" class="empty-state">사진을 올리거나 질문을 적은 뒤 '사진 및 문제 상세 분석하기' 버튼을 누르세요.</div>
+    </div>
+
+    <!-- AI 선생님 탭 -->
+    <div id="tab-tutor" class="tab-content">
+      <label class="field" for="chatInput">🧑‍🏫 Groq AI 물리 선생님</label>
+      <div class="controls">
+        <select id="chatList" aria-label="저장된 대화" style="flex:1;min-width:0"></select>
+        <button type="button" class="secondary" id="btnChatClear">새 대화</button>
+        <button type="button" class="secondary" id="btnChatDelete">삭제</button>
+      </div>
+      <div class="chat" id="chatLog" aria-live="polite"><div class="msg ai">안녕하세요! 물리에서 헷갈리는 개념이나 막힌 문제를 편하게 물어보세요.</div></div>
+      <div class="chip-group">
+        <button type="button" class="chip tutor-chip">뉴턴 운동 법칙을 쉽게 설명해 주세요</button>
+        <button type="button" class="chip tutor-chip">전자기 유도가 이해가 안 돼요</button>
+      </div>
+      <div class="controls">
+        <textarea id="chatInput" rows="2" maxlength="2000" placeholder="질문을 적어 주세요"></textarea>
+        <button type="button" id="btnSend">보내기</button>
+        <button type="button" class="secondary" id="btnChatStop" hidden>■ 중지</button>
+        <label style="font-size:13px;font-weight:700"><input type="checkbox" id="chatLong"> 자세히 답하기</label>
+      </div>
+      <p style="font-size:12px;color:var(--muted);margin:0">AI의 설명은 틀릴 수 있어요. <span id="saveState">대화는 이 브라우저에 저장됩니다.</span></p>
+    </div>
+
+    <!-- 4. 시뮬레이션 탭 -->
+    <div id="tab-simulation" class="tab-content">
+      <div class="controls">
+        <label>실험 선택:
+          <select id="simSelect">
+            <option value="acc">등가속도 직선 운동</option>
+            <option value="projectile">포물선 운동</option>
+            <option value="pendulum">단진자 운동</option>
+            <option value="freefall">자유 낙하 & 공기 저항</option>
+            <option value="circular">등속 원운동 & 구심력</option>
+            <option value="wave">파동 중첩 & 간섭</option>
+          </select>
+        </label>
+        <label>배속:
+          <select id="simSpeed">
+            <option value="0.5">0.5x</option>
+            <option value="1" selected>1.0x</option>
+            <option value="2">2.0x</option>
+          </select>
+        </label>
+        <button type="button" id="btnSimPlay">▶ 실행</button>
+        <button type="button" id="btnSimReset" class="secondary">↺ 초기화</button>
+      </div>
+      <div class="controls" id="simParamsArea"></div>
+      <div class="canvas-container"><canvas id="simCanvas" height="220"></canvas></div>
+      <div class="info-bar" id="simInfo">t = 0.00s | 실험 준비 완료</div>
+      <div class="canvas-container"><canvas id="graphCanvas" height="120"></canvas></div>
+    </div>
+  </section>
+</main>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = id => document.getElementById(id);
+  const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fr = (a, b) => `<span class="frac" role="math" aria-label="${b.replace(/<[^>]*>/g, '')} 분의 ${a.replace(/<[^>]*>/g, '')}"><span>${a}</span><span>${b}</span></span>`;
+  function textbook(t) {
+    return t
+      .replace(/<->/g, '↔').replace(/->/g, '→').replace(/<=/g, '≤').replace(/>=/g, '≥').replace(/!=/g, '≠').replace(/\+\/?-/g, '±')
+      .replace(/sqrt\s*(?=\()/g, '√')
+      .replace(/([\w)⟧²³])\s*\*\s*(?=[\w(√⟦])/g, '$1×')
+      .replace(/(\d)\s*x\s*(?=\d)/g, '$1×')
+      .replace(/\S*=\S*/g, w => w.replace(/([A-Za-z\d₀-₉²³)⟧])-(?=[A-Za-z\d(√⟦])/g, '$1−'))
+      .replace(/(\d)-(?=\d)/g, '$1−')
+      .replace(/([\w)⟧}²³₀-₉]) - (?=[\w(√⟦])/g, '$1 − ')
+      .replace(/(^|[\s=(×÷+^|⟦,])-(?=[\d(√⟦])/g, '$1−')
+      .replace(/([\w)\]}⟧²³⁰¹⁴-⁹₀-₉%])[ \t]*([=+−×÷≤≥≠≈→])[ \t]*(?=[\w(√⟦−Δπμθλω])/g, (m, a, op) => `${a} ${op} `)
+      .replace(/\^\(([^()]*)\)|\^([−+]?[\w.]+)/g, m => m.replace(/ /g, ''));
+  }
+  const SUB = /([A-Za-zΔΑ-ω])(?:_\{([^{}⟦⟧|<>]+)\}|_([A-Za-z0-9]+|최대|최소|마찰|알짜|전체)|([₀-₉ₐₑₒₓₕₖₗₘₙₚₛₜ]+))/g;
+  const plain = c => c.normalize('NFKC');
+  const svgSub = svg => svg.replace(/>([^<]+)</g, (m, t) => '>' + t.replace(SUB, (x, v, a, b, u) =>
+    `<tspan font-style="italic">${v}</tspan><tspan font-size="70%" dy="4">${a || b || plain(u)}</tspan><tspan dy="-4">\u200B</tspan>`) + '<');
+  function math(value) {
+    let h = esc(textbook(String(value)))
+      .replace(/\^\(([^()⟦⟧]+)\)|\^([−+]?(?:\d+(?:\.\d+)?|[A-Za-z]))/g, (m, a, b) => `<sup>${a || b}</sup>`)
+      .replace(/\(([^()⟦⟧|]+)\)\s*\/\s*\(([^()⟦⟧|]+)\)/g, '⟦$1|$2⟧')
+      .replace(/(^|[^\w.\/^])(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)(?![\d\/]|\.\d)/g, '$1⟦$2|$3⟧');
+    for (let prev = ''; prev !== h;) { prev = h; h = h.replace(/⟦([^⟦⟧|]*)\|([^⟦⟧|]*)⟧/g, (m, a, b) => fr(a, b).replace(/\|/g, '&#124;')); }
+    return h.replace(SUB, (m, v, a, b, u) => {
+      const x = a || b || plain(u);
+      return `<var>${v}</var><sub>${/^[A-Za-z]+$/.test(x) ? `<var>${x}</var>` : x}</sub>`;
+    });
+  }
+
+  // ===== Groq API 설정 =====
+  const KEY_STORAGE = 'groq_api_key';
+  const GROQ_ENDPOINT = 'https://api.groq.com/openai/v1/chat/completions';
+  const GROQ_MODEL = 'llama-3.3-70b-versatile'; // Groq 콘솔에서 지원하는 텍스트 모델명으로 변경 가능
+  const GROQ_VISION_MODEL = 'llama-3.2-11b-vision-preview'; // Groq 콘솔에서 지원하는 비전 모델명으로 변경 가능
+
+  const keyInput = $('groqApiKey');
+  const keyStatus = $('apiKeyStatus');
+  const savedKey = localStorage.getItem(KEY_STORAGE) || '';
+  if (savedKey) {
+    keyInput.value = savedKey;
+    keyStatus.textContent = '저장된 Groq API 키가 있습니다. (이 브라우저에만 보관됨)';
+  }
+  $('btnSaveKey').addEventListener('click', () => {
+    const k = keyInput.value.trim();
+    if (!k) {
+      localStorage.removeItem(KEY_STORAGE);
+      keyStatus.textContent = '저장된 API 키를 삭제했습니다.';
+      return;
+    }
+    localStorage.setItem(KEY_STORAGE, k);
+    keyStatus.textContent = 'Groq API 키가 이 브라우저에 저장되었습니다.';
+  });
+
+  function getApiKey() {
+    const k = (keyInput.value || localStorage.getItem(KEY_STORAGE) || '').trim();
+    if (!k) throw { code: 'no_key', message: '상단 입력란에 Groq API 키(gsk_...)를 먼저 입력하고 저장해 주세요.' };
+    return k;
+  }
+
+  async function callGroq(messages, { signal, temperature = 0.7, max_tokens = 2500, model = GROQ_MODEL } = {}) {
+    const apiKey = getApiKey();
+    const res = await fetch(GROQ_ENDPOINT, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${apiKey}`
+      },
+      body: JSON.stringify({ model, messages, temperature, max_tokens }),
+      signal
+    });
+    if (!res.ok) {
+      const errData = await res.json().catch(() => ({}));
+      const msg = errData?.error?.message || `HTTP ${res.status} 오류`;
+      if (res.status === 401) throw { code: 'invalid_key', message: 'API 키가 올바르지 않습니다. 키를 다시 확인해 주세요.' };
+      if (res.status === 429) throw { code: 'rate_limited', message: '사용 한도에 도달했습니다. 잠시 후 다시 시도해 주세요.' };
+      throw { code: 'api_error', message: `Groq API 오류: ${msg}` };
+    }
+    const data = await res.json();
+    return data?.choices?.[0]?.message?.content || '';
+  }
+
+  // 사진 미리보기 및 Base64 변환
+  let photoDataUrl = null;
+  $('photoFile').addEventListener('change', e => {
+    const f = e.target.files[0]; if (!f) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      photoDataUrl = reader.result;
+      const img = $('photoPreview');
+      img.src = photoDataUrl;
+      img.style.display = 'block';
+    };
+    reader.readAsDataURL(f);
+  });
+
+  // 탭 제어
+  const tabs = document.querySelectorAll('.nav-tab');
+  const contents = document.querySelectorAll('.tab-content');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      contents.forEach(c => c.classList.remove('active'));
+      tab.classList.add('active');
+      const target = $('tab-' + tab.dataset.tab);
+      if (target) target.classList.add('active');
+      if (tab.dataset.tab === 'simulation') setTimeout(initSimulation, 50);
+    });
+  });
+
+  // 1. 영상 검색
+  const yt = q => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
+  const link = (href, label) => `<a class="btn" style="text-decoration:none;margin:4px 6px 0 0" href="${esc(href)}" target="_blank" rel="noopener">${esc(label)}</a>`;
+  function videoInput() {
+    const q = $('videoQuery').value.trim();
+    if (!q) { const o = $('videoOutput'); o.className = 'empty-state'; o.textContent = '검색어를 입력하세요!'; return null; }
+    return { q, type: $('videoCategory').value, level: $('videoLevel').value };
+  }
+  $('btnVideoSearch').addEventListener('click', () => {
+    const v = videoInput(); if (!v) return;
+    const base = [v.q, v.level, '물리'].filter(Boolean).join(' ');
+    const kinds = v.type ? [v.type] : ['개념 강의', '기출 문제 풀이', '실험', '애니메이션'];
+    const out = $('videoOutput'); out.className = '';
+    out.innerHTML = `<div class="card"><span class="tag">YouTube 검색</span><h3>'${esc(v.q)}'</h3>
+      ${kinds.map(k => link(yt(base + ' ' + k), k)).join('')}
+      ${link(yt(v.q + ' physics explained'), '영어 강의')}</div>`;
+  });
+
+  let videoCtl = null;
+  $('btnVideoStop').addEventListener('click', () => videoCtl?.abort());
+  $('btnVideoAI').addEventListener('click', async () => {
+    const v = videoInput(); if (!v) return;
+    const out = $('videoOutput'), btn = $('btnVideoAI'), stop = $('btnVideoStop');
+    const msg = t => { out.className = 'empty-state'; out.textContent = t; };
+    btn.disabled = true; stop.hidden = false;
+    videoCtl = new AbortController();
+    msg('Groq이 추천할 물리 영상 키워드와 순서를 정리하고 있어요…');
+    try {
+      const prompt = `학생에게 맞는 물리 YouTube 영상 검색 주제·키워드를 최대 5개 추천해라. 실제 없는 영상 URL을 지어내지 말 것.
+찾는 내용: ${JSON.stringify(v.q)}
+유형: ${v.type || '상관없음'} / 수준: ${v.level || '상관없음'}
+JSON 배열만 답한다. 각 원소: {"title":"추천 검색 제목/주제","channel":"어울리는 채널 유형","why":"추천 이유와 배울 내용","order":"보는 순서 팁","searchQuery":"YouTube 검색어"}`;
+      const text = await callGroq([{ role: 'user', content: prompt }], { signal: videoCtl.signal, temperature: 0.5 });
+      let list = [];
+      try { list = JSON.parse(text.slice(text.indexOf('['), text.lastIndexOf(']') + 1)); } catch (e) {}
+      list = (Array.isArray(list) ? list : []).filter(x => x && typeof x.title === 'string');
+      if (!list.length) return msg('추천 결과를 정리하지 못했습니다. YouTube 검색 링크를 이용해 주세요.');
+      out.className = '';
+      out.innerHTML = list.map(x => `<div class="card"><span class="tag">${esc(String(x.channel || 'Groq 추천'))}</span><h3>${esc(x.title)}</h3>
+        <p>${esc(String(x.why || ''))}</p><p style="color:var(--muted);font-size:13px">${esc(String(x.order || ''))}</p>
+        ${link(yt(x.searchQuery || x.title), 'YouTube에서 검색')}</div>`).join('');
+    } catch (e) {
+      msg(e.name === 'AbortError' ? '검색을 중지했습니다.' : (e.message || '추천하지 못했습니다. 다시 시도해 주세요.'));
+    } finally { btn.disabled = false; stop.hidden = true; }
+  });
+
+  // 2. Groq AI 문제 생성
+  const asked = [];
+  let ctl = null;
+  function status(msg) {
+    const out = $('aiProblemOutput'); out.className = 'empty-state'; out.textContent = msg;
+  }
+  const valid = p => p && typeof p.q === 'string' && Array.isArray(p.options) && p.options.length === 4
+    && Number.isInteger(p.ans) && p.ans >= 0 && p.ans < 4;
+
+  function showProblems(list) {
+    const out = $('aiProblemOutput'); out.className = ''; out.innerHTML = '';
+    list.forEach(item => {
+      const card = document.createElement('article');
+      card.className = 'card';
+      const arr = v => Array.isArray(v) ? v : [];
+      const sec = (title, body) => body ? `<div class="sec"><b>${title}</b>${body}</div>` : '';
+      const ul = (tag, items) => items.length ? `<${tag}>${items.map(x => `<li>${x}</li>`).join('')}</${tag}>` : '';
+      const txt = v => v ? math(v) : '';
+      let svg = typeof item.svg === 'string' && item.svg.trim().startsWith('<svg') ? item.svg.trim() : '';
+      if (svg && !svg.includes('xmlns=')) svg = svg.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
+      card.innerHTML = `
+        <span class="tag">${esc(String(item.tag || 'Groq 출제'))}</span>
+        <h3>${math(item.q)}</h3>
+        ${svg ? `<img class="figure" alt="문제 상황 그림" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgSub(svg))}">` : ''}
+        <div>${item.options.map((o, i) => `<button type="button" class="quiz-option">${'①②③④'[i]} <span>${math(o)}</span></button>`).join('')}</div>
+        <div class="explanation"><strong>💡 정답 ${'①②③④'[item.ans]} · 해설</strong>
+          ${sec('📘 쓰이는 개념', ul('ul', arr(item.concepts).map(c => `<strong>${txt(c?.name)}</strong>: ${txt(c?.desc)}`)))}
+          ${sec('📐 필요한 공식', ul('ul', arr(item.formulas).map(txt)))}
+          ${sec('🔎 주어진 것과 구할 것', txt(item.given))}
+          ${sec('✏️ 단계별 풀이', ul('ol', arr(item.steps).map(txt)) || txt(item.exp))}
+          ${sec('❌ 다른 보기가 틀린 이유', txt(item.wrong))}
+        </div>
+        <div class="pitfall"><strong>⚠️ 헷갈리기 쉬운 점</strong><br>${math(item.pitfall || '')}</div>`;
+      card.querySelector('.figure')?.addEventListener('error', e => e.target.remove());
+      const btns = card.querySelectorAll('.quiz-option');
+      btns.forEach((b, i) => b.addEventListener('click', () => {
+        btns.forEach(x => x.disabled = true);
+        b.classList.add(i === item.ans ? 'correct' : 'wrong');
+        btns[item.ans].classList.add('correct');
+        card.querySelector('.explanation').style.display = 'block';
+        card.querySelector('.pitfall').style.display = 'block';
+      }));
+      out.appendChild(card);
+    });
+    const note = document.createElement('p');
+    note.style.cssText = 'font-size:12px;color:var(--muted)';
+    note.textContent = 'AI가 만든 문제와 그림이라 틀릴 수 있어요. 이상하면 해설의 계산을 확인하세요.';
+    out.appendChild(note);
+  }
+
+  $('btnGenerateAI').addEventListener('click', async () => {
+    const btn = $('btnGenerateAI'), stop = $('btnStopAI');
+    const request = $('quizRequest').value.trim();
+    if (!request) { status('만들고 싶은 문제를 먼저 적어 주세요.'); return $('quizRequest').focus(); }
+    btn.disabled = true; stop.hidden = false;
+    ctl = new AbortController();
+    status('Groq AI가 문제를 만들고 있어요…');
+    try {
+      const prompt = `한국어 물리 객관식 문제를 새로 만들어라. 아래 학생의 요청에 맞춘다. 개수를 말하지 않으면 2개, 최대 3개. 난이도를 말하지 않으면 고등학교 모의고사 수준.
+학생의 요청: ${JSON.stringify(request)}
+물리와 관계없는 요청이면 빈 배열 []만 답한다.
+조건: 각 문제를 직접 풀어 계산을 검산하고, 보기 4개 중 정답은 정확히 하나. 문제에 필요한 조건(상수, 마찰 여부 등)을 빠짐없이 제시. 수식은 LaTeX 없이 유니코드로 쓰기. 보기에는 번호를 붙이지 말 것.
+이미 낸 문제와 다른 상황으로 출제: ${asked.slice(-9).join(' / ') || '없음'}
+각 문제에는 상황을 보여주는 그림(svg)을 직접 그린다. 그림 규칙: <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 240'> 형식, 흰 배경, 선 색 #14213d, 글자 14px 이상, 간결하게(1500자 이내), 속성에는 작은따옴표를 쓴다.
+분수는 1/2처럼 쓰지 말고 반드시 ⟦분자|분모⟧ 형식으로 쓴다(예: ⟦1|2⟧mv², a = ⟦F|m⟧). 단위(m/s, m/s²)는 그대로 쓴다. 아래 첨자는 v_0, F_{마찰}처럼 밑줄로 쓴다.
+마크다운 코드블록 없이 JSON 배열만 답하라. 각 원소: {"tag":"단원 이름","q":"문제","svg":"<svg ...>...</svg>","options":["","","",""],"ans":정답 위치(0~3),"concepts":[{"name":"쓰이는 개념","desc":"뜻과 이유"}],"formulas":["공식"],"given":"주어진 값과 구하는 것","steps":["풀이 단계"],"wrong":"다른 보기가 틀린 이유","pitfall":"함정"}`;
+      const text = await callGroq([{ role: 'user', content: prompt }], { signal: ctl.signal, temperature: 0.6, max_tokens: 3500 });
+      const data = JSON.parse(text.slice(text.indexOf('['), text.lastIndexOf(']') + 1));
+      const list = (Array.isArray(data) ? data : []).filter(valid);
+      if (Array.isArray(data) && !data.length) return status('물리와 관련된 내용을 적어 주세요.');
+      if (!list.length) throw new Error('응답 형식이 올바르지 않습니다. 다시 시도해 주세요.');
+      list.forEach(p => asked.push(p.q.slice(0, 60)));
+      showProblems(list);
+    } catch (e) {
+      status(e.name === 'AbortError' ? '생성을 중지했습니다.' : (e.message || '문제를 만들지 못했습니다. 다시 눌러 주세요.'));
+    } finally {
+      btn.disabled = false; stop.hidden = true;
+    }
+  });
+  document.querySelectorAll('button.chip:not(.tutor-chip)').forEach(c => c.addEventListener('click', () => { $('quizRequest').value = c.textContent; }));
+  $('btnStopAI').addEventListener('click', () => ctl?.abort());
+
+  // 3. 사진 분석 (Groq Vision 모델 사용)
+  let photoCtl = null;
+  $('btnPhotoStop').addEventListener('click', () => photoCtl?.abort());
+  $('btnAnalyzePhoto').addEventListener('click', async () => {
+    const text = $('photoTextInput').value.trim();
+    const unitText = $('photoUnit').options[$('photoUnit').selectedIndex].text;
+    const output = $('photoAnalysisOutput');
+    if (!photoDataUrl && !text) {
+      output.className = 'empty-state';
+      output.textContent = '사진을 올리거나 질문을 먼저 입력해 주세요.';
+      return;
+    }
+    const btn = $('btnAnalyzePhoto'), stop = $('btnPhotoStop');
+    btn.disabled = true; stop.hidden = false;
+    photoCtl = new AbortController();
+    output.className = 'empty-state';
+    output.textContent = 'Groq이 사진과 질문을 분석하고 있어요…';
+    try {
+      const content = [
+        { type: 'text', text: `적용 단원: ${unitText}\n질문: ${text || '이 물리 문제나 그래프를 단계별로 자세히 풀이해 주세요.'}\n분수는 ⟦분자|분모⟧ 형식으로 쓰고, 핵심 요약 -> 쓰이는 개념 -> 단계별 풀이 -> 헷갈리기 쉬운 점 순서로 친절하게 설명해 주세요.` }
+      ];
+      if (photoDataUrl) {
+        content.push({ type: 'image_url', image_url: { url: photoDataUrl } });
+      }
+      const reply = await callGroq(
+        [
+          { role: 'system', content: '당신은 한국 학생을 돕는 물리 선생님입니다. LaTeX 없이 유니코드 수식과 쉬운 말로 설명합니다.' },
+          { role: 'user', content }
+        ],
+        { signal: photoCtl.signal, model: photoDataUrl ? GROQ_VISION_MODEL : GROQ_MODEL }
+      );
+      output.className = '';
+      output.innerHTML = `<div class="card" style="border-top:4px solid var(--purple);"><span class="tag">Groq 분석 · ${esc(unitText)}</span><div style="white-space:pre-wrap;font-size:14px;line-height:1.7">${math(reply)}</div></div>`;
+    } catch (e) {
+      output.className = 'empty-state';
+      output.textContent = e.name === 'AbortError' ? '분석을 중지했습니다.' : (e.message || '분석하지 못했습니다. 다시 시도해 주세요.');
+    } finally {
+      btn.disabled = false; stop.hidden = true;
+    }
+  });
+
+  // 4. AI 선생님 + localStorage 대화 저장
+  const RULES = '당신은 한국 학생을 돕는 친절한 물리 선생님이다. 쉬운 말로 설명하고, 쓰이는 개념과 공식을 알려 준다. 마크다운 기호와 LaTeX 없이 유니코드 수식과 짧은 문단으로 답한다. 확실하지 않으면 그렇다고 말한다. 분수는 1/2처럼 쓰지 말고 반드시 ⟦분자|분모⟧ 형식으로 쓴다(예: ⟦1|2⟧mv², a = ⟦F|m⟧). 단위(m/s, m/s²)는 그대로 쓴다.';
+  const SHORT = ' 핵심만 5문장 안팎으로 답한다. 문제 풀이는 필요한 식과 답을 빠뜨리지 않는다.';
+  const KEY = 'physicsChats';
+  const chats = new Map();
+  let current = null, chatCtl = null;
+  const greeting = $('chatLog').innerHTML;
+
+  function loadChats() {
+    try {
+      const obj = JSON.parse(localStorage.getItem(KEY)) || {};
+      Object.entries(obj).forEach(([id, c]) => { if (Array.isArray(c?.messages)) chats.set(id, c); });
+    } catch (e) {}
+  }
+  function saveChat(id, c) {
+    try {
+      const obj = JSON.parse(localStorage.getItem(KEY)) || {};
+      obj[id] = c;
+      localStorage.setItem(KEY, JSON.stringify(obj));
+    } catch (e) {}
+  }
+  function removeChat(id) {
+    try {
+      const obj = JSON.parse(localStorage.getItem(KEY)) || {};
+      delete obj[id];
+      localStorage.setItem(KEY, JSON.stringify(obj));
+    } catch (e) {}
+  }
+  function bubble(cls, text) {
+    const d = document.createElement('div'); d.className = 'msg ' + cls; d.innerHTML = math(text);
+    $('chatLog').appendChild(d); $('chatLog').scrollTop = $('chatLog').scrollHeight; return d;
+  }
+  function renderList() {
+    const sel = $('chatList'); sel.innerHTML = '';
+    sel.add(new Option(chats.size ? `저장된 대화 ${chats.size}개` : '저장된 대화 없음', ''));
+    [...chats].sort((a, b) => b[1].updated - a[1].updated).forEach(([id, c]) => sel.add(new Option(String(c.title), id)));
+    sel.value = current && chats.has(current) ? current : '';
+  }
+  function openChat(id) {
+    chatCtl?.abort(); current = chats.has(id) ? id : null;
+    $('chatLog').innerHTML = greeting;
+    chats.get(current)?.messages.forEach(m => bubble(m.role === 'user' ? 'me' : 'ai', m.content));
+    renderList();
+  }
+  async function send() {
+    const q = $('chatInput').value.trim();
+    if (!q || $('btnSend').disabled) return;
+    $('btnSend').disabled = true;
+    const id = current || (current = 'c' + Date.now());
+    const before = chats.get(id)?.messages || [];
+    bubble('me', q); $('chatInput').value = '';
+    const reply = bubble('ai', '생각 중…');
+    const mine = chatCtl = new AbortController();
+    $('btnChatStop').hidden = false;
+    try {
+      const long = $('chatLong').checked;
+      const recent = before.slice(-6).map(m => ({ role: m.role, content: m.content.slice(0, 1000) }));
+      const text = await callGroq(
+        [{ role: 'system', content: RULES + (long ? '' : SHORT) }, ...recent, { role: 'user', content: q }],
+        { signal: mine.signal }
+      );
+      reply.innerHTML = math(text);
+      const messages = [...before, { role: 'user', content: q }, { role: 'assistant', content: text }].slice(-60);
+      const chat = { title: chats.get(id)?.title || q.slice(0, 30), updated: Date.now(), messages };
+      chats.set(id, chat); renderList(); saveChat(id, chat);
+    } catch (e) {
+      reply.textContent = e.name === 'AbortError' ? '답변을 중지했습니다.' : (e.message || '답변을 받지 못했습니다. 다시 보내 주세요.');
+      if (current === id && !$('chatInput').value) $('chatInput').value = q;
+    } finally {
+      $('btnSend').disabled = false; $('btnChatStop').hidden = true;
+    }
+  }
+  loadChats(); renderList();
+  $('btnSend').addEventListener('click', send);
+  $('chatInput').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); send(); } });
+  $('btnChatStop').addEventListener('click', () => chatCtl?.abort());
+  $('btnChatClear').addEventListener('click', () => openChat(null));
+  $('chatList').addEventListener('change', e => openChat(e.target.value));
+  let armed = null;
+  $('btnChatDelete').addEventListener('click', () => {
+    const btn = $('btnChatDelete'), id = current;
+    if (!id || !chats.has(id)) return;
+    if (armed !== id) { armed = id; btn.textContent = '한 번 더'; setTimeout(() => { armed = null; btn.textContent = '삭제'; }, 3000); return; }
+    armed = null; btn.textContent = '삭제';
+    chats.delete(id); openChat(null); removeChat(id);
+  });
+  document.querySelectorAll('.tutor-chip').forEach(c => c.addEventListener('click', () => { if ($('btnSend').disabled) return; $('chatInput').value = c.textContent; send(); }));
+
+  // 5. 시뮬레이션 엔진
+  const simCanvas = $('simCanvas'), ctx = simCanvas ? simCanvas.getContext('2d') : null;
+  const graphCanvas = $('graphCanvas'), gCtx = graphCanvas ? graphCanvas.getContext('2d') : null;
+  let isRunning = false, animId = null, t = 0, historyData = [];
+  const params = { v0: 10, a: 2, theta: 45, L: 1.5, m: 2, k: 0.1, r: 50, omega: 2, waveA: 20 };
+
+  function renderParamsUI() {
+    const area = $('simParamsArea'); if (!area) return;
+    const mode = $('simSelect').value; area.innerHTML = '';
+    if (mode === 'acc') area.innerHTML = `<div class="param-group">초기속도 v₀: <input type="range" id="p_v0" min="0" max="30" value="${params.v0}"><span id="v_v0">${params.v0}</span> m/s</div><div class="param-group">가속도 a: <input type="range" id="p_a" min="0" max="10" value="${params.a}"><span id="v_a">${params.a}</span> m/s²</div>`;
+    else if (mode === 'projectile') area.innerHTML = `<div class="param-group">발사속도 v₀: <input type="range" id="p_v0" min="10" max="50" value="${params.v0}"><span id="v_v0">${params.v0}</span> m/s</div><div class="param-group">발사각 θ: <input type="range" id="p_theta" min="15" max="75" value="${params.theta}"><span id="v_theta">${params.theta}</span>°</div>`;
+    else if (mode === 'pendulum') area.innerHTML = `<div class="param-group">줄 길이 L: <input type="range" id="p_L" min="0.5" max="3" step="0.1" value="${params.L}"><span id="v_L">${params.L}</span>m</div>`;
+    else if (mode === 'freefall') area.innerHTML = `<div class="param-group">질량 m: <input type="range" id="p_m" min="1" max="10" value="${params.m}"><span id="v_m">${params.m}</span>kg</div><div class="param-group">공기저항 k: <input type="range" id="p_k" min="0" max="0.5" step="0.05" value="${params.k}"><span id="v_k">${params.k}</span></div>`;
+    else if (mode === 'circular') area.innerHTML = `<div class="param-group">반지름 R: <input type="range" id="p_r" min="30" max="80" value="${params.r}"><span id="v_r">${params.r}</span>px</div><div class="param-group">각속도 ω: <input type="range" id="p_omega" min="1" max="5" step="0.5" value="${params.omega}"><span id="v_omega">${params.omega}</span> rad/s</div>`;
+    else if (mode === 'wave') area.innerHTML = `<div class="param-group">진폭 A: <input type="range" id="p_waveA" min="5" max="35" value="${params.waveA}"><span id="v_waveA">${params.waveA}</span>px</div>`;
+    area.querySelectorAll('input[type=range]').forEach(input => {
+      input.addEventListener('input', e => {
+        const key = e.target.id.replace('p_', '');
+        params[key] = parseFloat(e.target.value);
+        const valSpan = $(`v_${key}`); if (valSpan) valSpan.textContent = params[key];
+        resetSim();
+      });
+    });
+  }
+  function resizeCanvas() {
+    if (simCanvas && graphCanvas) {
+      simCanvas.width = simCanvas.clientWidth || 600;
+      graphCanvas.width = graphCanvas.clientWidth || 600;
+    }
+  }
+  function initSimulation() { resizeCanvas(); renderParamsUI(); resetSim(); }
+  function resetSim() {
+    isRunning = false; if (animId) cancelAnimationFrame(animId);
+    if ($('btnSimPlay')) $('btnSimPlay').textContent = '▶ 실행';
+    t = 0; historyData = []; drawSim(); drawGraph();
+    if ($('simInfo')) $('simInfo').textContent = 't = 0.00s | 데이터 준비 완료';
+  }
+  function drawSim() {
+    if (!ctx) return;
+    const w = simCanvas.width, h = simCanvas.height;
+    ctx.clearRect(0, 0, w, h);
+    const mode = $('simSelect').value;
+    if (mode === 'acc') {
+      const x = params.v0 * t + 0.5 * params.a * t * t, v = params.v0 + params.a * t;
+      ctx.beginPath(); ctx.strokeStyle = '#cbd5e1'; ctx.moveTo(0, h - 30); ctx.lineTo(w, h - 30); ctx.stroke();
+      ctx.beginPath(); ctx.arc(Math.min(30 + x * 3, w - 20), h - 45, 14, 0, Math.PI * 2); ctx.fillStyle = '#2446d8'; ctx.fill();
+      $('simInfo').textContent = `[등가속도] t = ${t.toFixed(2)}s | 위치 x = ${x.toFixed(1)}m | 속도 v = ${v.toFixed(1)}m/s`;
+      if (isRunning) historyData.push({t, val: v});
+    } else if (mode === 'projectile') {
+      const rad = params.theta * Math.PI / 180, vx = params.v0 * Math.cos(rad), vy = params.v0 * Math.sin(rad);
+      const x = vx * t * 4, y = (vy * t - 0.5 * 9.8 * t * t) * 4;
+      ctx.beginPath(); ctx.strokeStyle = '#cbd5e1'; ctx.moveTo(0, h - 20); ctx.lineTo(w, h - 20); ctx.stroke();
+      ctx.beginPath(); ctx.arc(30 + x, Math.max(10, h - 20 - y), 10, 0, Math.PI * 2); ctx.fillStyle = '#f59e0b'; ctx.fill();
+      $('simInfo').textContent = `[포물선] t = ${t.toFixed(2)}s | x = ${(x/4).toFixed(1)}m | 높이 y = ${Math.max(0, y/4).toFixed(1)}m`;
+      if (isRunning) historyData.push({t, val: Math.max(0, y/4)});
+    } else if (mode === 'pendulum') {
+      const angle = 0.5 * Math.cos((Math.sqrt(9.8 / params.L)) * t), cx = w / 2, cy = 20, length = params.L * 60;
+      const bx = cx + length * Math.sin(angle), by = cy + length * Math.cos(angle);
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(bx, by); ctx.strokeStyle = '#475569'; ctx.stroke();
+      ctx.beginPath(); ctx.arc(bx, by, 16, 0, Math.PI * 2); ctx.fillStyle = '#10b981'; ctx.fill();
+      $('simInfo').textContent = `[단진자] t = ${t.toFixed(2)}s | 각도 θ = ${(angle*180/Math.PI).toFixed(1)}°`;
+      if (isRunning) historyData.push({t, val: angle*20});
+    } else if (mode === 'circular') {
+      const cx = w/2, cy = h/2, angle = params.omega * t;
+      const bx = cx + params.r * Math.cos(angle), by = cy + params.r * Math.sin(angle);
+      ctx.beginPath(); ctx.arc(cx, cy, params.r, 0, Math.PI * 2); ctx.strokeStyle = '#e2e8f0'; ctx.stroke();
+      ctx.beginPath(); ctx.arc(bx, by, 12, 0, Math.PI * 2); ctx.fillStyle = '#8b5cf6'; ctx.fill();
+      $('simInfo').textContent = `[원운동] t = ${t.toFixed(2)}s | 각속도 ω = ${params.omega} rad/s`;
+      if (isRunning) historyData.push({t, val: params.r});
+    } else if (mode === 'freefall') {
+      const m = params.m, k = params.k, g = 9.8;
+      const v = k > 0 ? (m*g/k) * (1 - Math.exp(-k*t/m)) : g*t;
+      const d = k > 0 ? (m*g/k) * (t - (m/k) * (1 - Math.exp(-k*t/m))) : 0.5*g*t*t;
+      ctx.beginPath(); ctx.arc(w/2, Math.min(20 + d*2, h - 14), 12, 0, Math.PI*2); ctx.fillStyle = '#ef4444'; ctx.fill();
+      $('simInfo').textContent = `[낙하] t = ${t.toFixed(2)}s | 낙하 거리 ${d.toFixed(1)}m | 속도 ${v.toFixed(1)}m/s`;
+      if (isRunning) historyData.push({t, val: v});
+    } else {
+      const A = params.waveA, mid = h/2;
+      const y1 = x => A * Math.sin(x*0.04 - t*4), y2 = x => A * Math.sin(x*0.05 + t*4);
+      [[y1,'#93c5fd',1],[y2,'#fca5a5',1],[x => y1(x)+y2(x),'#2446d8',2.5]].forEach(([f,c,lw]) => {
+        ctx.beginPath(); ctx.strokeStyle = c; ctx.lineWidth = lw;
+        for (let x = 0; x <= w; x += 2) x ? ctx.lineTo(x, mid - f(x)) : ctx.moveTo(x, mid - f(x));
+        ctx.stroke();
+      });
+      ctx.lineWidth = 1;
+      $('simInfo').textContent = `[파동 중첩] t = ${t.toFixed(2)}s | 파랑+빨강 = 보라(합성파)`;
+      if (isRunning) historyData.push({t, val: y1(w/2) + y2(w/2)});
+    }
+  }
+  function drawGraph() {
+    if (!gCtx) return;
+    const w = graphCanvas.width, h = graphCanvas.height;
+    gCtx.clearRect(0, 0, w, h);
+    gCtx.beginPath(); gCtx.strokeStyle = '#e2e8f0'; gCtx.moveTo(30, 10); gCtx.lineTo(30, h - 20); gCtx.lineTo(w - 10, h - 20); gCtx.stroke();
+    if (historyData.length < 2) return;
+    gCtx.beginPath(); gCtx.strokeStyle = '#2446d8'; gCtx.lineWidth = 2;
+    const tMax = Math.max(10, t), vMax = Math.max(1, ...historyData.map(p => Math.abs(p.val)));
+    historyData.forEach((pt, i) => {
+      const gx = 30 + (pt.t / tMax) * (w - 40), gy = (h/2) - (pt.val / vMax) * (h/2 - 20);
+      if (i === 0) gCtx.moveTo(gx, gy); else gCtx.lineTo(gx, gy);
+    });
+    gCtx.stroke();
+  }
+  function loop() {
+    if (!isRunning) return;
+    t += 0.02 * parseFloat($('simSpeed').value || 1);
+    drawSim(); drawGraph(); animId = requestAnimationFrame(loop);
+  }
+  $('btnSimPlay')?.addEventListener('click', () => {
+    isRunning = !isRunning;
+    $('btnSimPlay').textContent = isRunning ? '❚❚ 일시정지' : '▶ 실행';
+    if (isRunning) loop();
+  });
+  $('btnSimReset')?.addEventListener('click', resetSim);
+  $('simSelect')?.addEventListener('change', () => { renderParamsUI(); resetSim(); });
+  renderParamsUI(); resizeCanvas();
+});
+</script>
+</body>
+</html>
